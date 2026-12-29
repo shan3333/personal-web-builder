@@ -1,6 +1,6 @@
 # Shan Liu — Software Engineer & Builder
 
-Personal portfolio for Shan Liu, focused on backend engineering, automation, AI-assisted development, and product building. It includes Projects, Impact, Experience, Skills, About, and Contact sections, with featured work such as The Hague Appointment Alert and API Change Assistant.
+Personal portfolio for Shan Liu, focused on backend engineering, automation, AI-assisted development, and product building. It includes Projects, Impact, Experience, Skills, About, and Contact sections, with The Hague Appointment Alert and Authentic Career Network (ACN) as featured work.
 
 ## Live site
 

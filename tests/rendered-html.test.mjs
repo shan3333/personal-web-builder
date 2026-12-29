@@ -36,7 +36,23 @@ test("static export renders the portfolio home page", async () => {
   assert.match(html, /Software Engineer/);
   assert.match(html, /Builder/);
   assert.match(html, /The Hague Appointment Alert/);
-  assert.match(html, /API Change Assistant/);
+  assert.match(html, /Authentic Career Network \(ACN\)/);
+  assert.match(html, /<h2>Products,<br\s*\/><em>not just projects\.<\/em><\/h2>/);
+
+  const projectCards = html.match(/<article class="project-card[^"]*"[^>]*>[\s\S]*?<\/article>/g) ?? [];
+  assert.equal(projectCards.length, 2);
+  assert.match(projectCards[0], /class="project-card featured project-card--hague"/);
+  assert.match(projectCards[1], /class="project-card featured project-card--acn"/);
+  assert.match(projectCards[0], /class="status"[^>]*><i><\/i> (?:<!-- -->)?Live/);
+  assert.match(projectCards[1], /class="status"[^>]*><i><\/i> (?:<!-- -->)?Live/);
+  assert.match(projectCards[0], /class="project-date">AUG 2026 – PRESENT<\/p>/);
+  assert.match(projectCards[1], /class="project-date">SEP 2026 – PRESENT<\/p>/);
+  assert.ok(projectCards.every((card) => card.includes("View website")));
+  assert.ok(projectCards.every((card) => !card.includes("github.com")));
+  assert.match(projectCards[0], /TypeScript/);
+  assert.match(projectCards[0], /Playwright/);
+  assert.match(projectCards[1], /Cloudflare D1/);
+  assert.match(projectCards[1], /Stripe/);
 });
 
 test("renders portfolio links and main sections", async () => {
@@ -50,6 +66,8 @@ test("renders portfolio links and main sections", async () => {
   );
   assert.match(html, /href=["']mailto:sliu10133@gmail\.com["']/);
   assert.match(html, /href=["']\/shan-liu-cv\.pdf["']/);
+  assert.match(html, /href=["']https:\/\/appointments\.authenticbecome\.com\/["']/);
+  assert.match(html, /href=["']https:\/\/authenticcareernetwork\.com\/mentors\/["']/);
 
   for (const section of [
     "projects",

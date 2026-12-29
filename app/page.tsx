@@ -43,17 +43,17 @@ export default function Home() {
 
       <section className="section projects-section" id="projects">
         <div className="shell">
-          <div className="section-heading"><div><span className="index">01</span><p className="kicker">Selected work</p></div><h2>Products, not<br /><em>just projects.</em></h2></div>
+          <div className="section-heading"><div><span className="index">01</span><p className="kicker">Selected work</p></div><h2>Products,<br /><em>not just projects.</em></h2></div>
           <div className="projects-grid">
             {projects.map((project, i) => (
-              <article className={`project-card ${project.featured ? "featured" : ""}`} key={project.title}>
+              <article className={`project-card ${project.featured ? "featured" : ""} project-card--${project.theme}`} key={project.title}>
                 <div className="project-top"><span className="project-number">0{i + 1}</span><span className="status"><i /> {project.status}</span></div>
                 <div className="project-mark" aria-hidden="true">{project.mark}</div>
                 <div className="project-content">
-                  <h3>{project.title}</h3><p>{project.description}</p>
+                  <h3>{project.title}</h3>{project.timeline && <p className="project-date">{project.timeline}</p>}<p>{project.description}</p>
                   <ul className="highlights">{project.highlights.map(x => <li key={x}>{x}</li>)}</ul>
                   <div className="tags">{project.technologies.map(t => <span key={t}>{t}</span>)}</div>
-                  {(project.liveUrl || project.githubUrl) && <div className="project-links">{project.liveUrl && <a href={project.liveUrl}>View project <Arrow /></a>}{project.githubUrl && <a href={project.githubUrl}>GitHub <Arrow /></a>}</div>}
+                  {(project.liveUrl || project.githubUrl) && <div className="project-links">{project.liveUrl && <a href={project.liveUrl}>View website <Arrow /></a>}{project.githubUrl && <a href={project.githubUrl}>GitHub <Arrow /></a>}</div>}
                 </div>
               </article>
             ))}
